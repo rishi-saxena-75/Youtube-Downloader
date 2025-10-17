@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTubeFastVideos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f4f4; line-height: 1.6; }
+        nav { background: #c0392b; color: white; padding: 15px 0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; padding: 0 20px; }
+        nav h1 { font-size: 24px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-size: 16px; }
+        nav ul li a:hover { color: #e74c3c; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://source.unsplash.com/random/1600x900/?tech'); background-size: cover; background-position: center; color: white; text-align: center; padding: 60px 20px; }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+        .download-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 20px 0; text-align: center; }
+        .download-box h2 { font-size: 24px; margin-bottom: 20px; }
+        .download-box input { width: 100%; max-width: 600px; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; }
+        .download-box .options { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
+        .download-box .options label { margin-right: 20px; }
+        .download-box select { padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; }
+        .download-box button { background: #c0392b; color: white; padding: 12px 24px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .download-box button:hover { background: #e74c3c; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0; }
+        .features div { background: white; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .features i { font-size: 24px; color: #c0392b; margin-bottom: 10px; }
+        .section { padding: 40px 0; }
+        .section h2 { text-align: center; font-size: 28px; margin-bottom: 20px; }
+        .why, .how-to, .faq { max-width: 800px; margin: auto; }
+        .why .grid, .how-to .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .why .item, .how-to .item { background: white; padding: 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .why i, .how-to i { font-size: 24px; color: #c0392b; margin-bottom: 10px; }
+        .faq .item { background: white; padding: 20px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .faq h4 { margin-bottom: 10px; }
+        footer { background: #c0392b; color: white; text-align: center; padding: 20px 0; margin-top: 40px; }
+        footer a { color: #e74c3c; text-decoration: none; }
+        @media (max-width: 768px) {
+            nav .container { flex-direction: column; }
+            nav ul { margin-top: 10px; }
+            nav ul li { margin: 0 10px; }
+            .hero h1 { font-size: 28px; }
+            .download-box input { max-width: 100%; }
+            .download-box .options { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="container">
+        <h1>YouTubeFastVideos</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#guide">Guide</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>YouTubeFastVideos</h1>
+</section>
+
+<section class="download-box">
+    <div class="container">
+        <h2>YouTube Video Downloader</h2>
+        <p>Paste the link and download instantly! Free, fast, and secure. Supports Videos.</p>
+        <input id="url" placeholder="https://www.youtube.com/watch?v=..." />
+        <div id="preview" style="margin-top: 10px;"></div>
+        <button id="infoBtn">Get Info</button>
+        <button id="downloadBtn" disabled>Start Download!</button>
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <div><i class="fas fa-download"></i><h3>Free & Easy</h3></div>
+        <div><i class="fas fa-mobile-alt"></i><h3>Mobile Ready</h3></div>
+        <div><i class="fas fa-lock"></i><h3>Secure</h3></div>
+        <div><i class="fas fa-bolt"></i><h3>Fast</h3></div>
+    </div>
+</section>
+
+<section class="section why" id="why">
+    <div class="container">
+        <h2>Why YouTubeFastVideos?</h2>
+        <div class="grid">
+            <div class="item">
+                <i class="fas fa-video"></i>
+                <h3>Video Downloads</h3>
+                <p>Download YouTube videos in MP4 with high quality.</p>
+            </div>
+            <div class="item">
+                <i class="fas fa-bolt"></i>
+                <h3>Fast Downloads</h3>
+                <p>Instant saves, optimized for all devices.</p>
+            </div>
+            <div class="item">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Mobile Friendly</h3>
+                <p>Smooth experience on phones and tablets.</p>
+            </div>
+            <div class="item">
+                <i class="fas fa-lock"></i>
+                <h3>Secure & Private</h3>
+                <p>No login, no data stored.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section how-to" id="guide">
+    <div class="container">
+        <h2>How to Download</h2>
+        <div class="grid">
+            <div class="item">
+                <i class="fas fa-link"></i>
+                <h3>1. Copy Link</h3>
+                <p>Copy the link from YouTube share option.</p>
+            </div>
+            <div class="item">
+                <i class="fas fa-download"></i>
+                <h3>2. Download</h3>
+                <p>Click the button, file downloads directly to your device!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section faq" id="faq">
+    <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="item">
+            <h4>Is YouTubeFastVideos safe?</h4>
+            <p>Yes, no login or personal data is required. All downloads are secure and private.</p>
+        </div>
+        <div class="item">
+            <h4>Do I need a YouTube account?</h4>
+            <p>No, just paste a public video link to download.</p>
+        </div>
+        <div class="item">
+            <h4>How does YouTube video preview work?</h4>
+            <p>Pasting the link auto-embeds the video for preview.</p>
+        </div>
+        <div class="item">
+            <h4>Are there download limits?</h4>
+            <p>No limits on local backend, but follow platform TOS for personal use only.</p>
+        </div>
+        <div class="item">
+            <h4>What formats and qualities are supported?</h4>
+            <p>Videos in MP4 (720p) for YouTube.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>YouTubeFastVideos © 2025 | Developed By <a href="#">Team TechGlobiz</a>.</p>
+    </div>
+</footer>
+
+<script>
+    const infoBtn = document.getElementById('infoBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resultDiv = document.getElementById('result');
+    const urlInput = document.getElementById('url');
+    const previewDiv = document.getElementById('preview');
+
+    // Auto-embed YouTube video preview when URL is pasted
+    urlInput.addEventListener('input', () => {
+        const url = urlInput.value.trim();
+        const videoId = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+        if (videoId && videoId[1]) {
+            previewDiv.innerHTML = `<iframe width="100%" height="315" src="https://www.youtube.com/embed/${videoId[1]}" frameborder="0" allowfullscreen></iframe>`;
+        } else {
+            previewDiv.innerHTML = '';
+        }
+    });
+
+    infoBtn.addEventListener('click', async () => {
+        const url = urlInput.value.trim();
+        if (!url) { alert("Enter a URL"); return; }
+        resultDiv.innerHTML = 'Loading info...';
+        try {
+            const res = await fetch('/api/video/info?url=' + encodeURIComponent(url));
+            if (!res.ok) {
+                const t = await res.text();
+                resultDiv.innerHTML = '<b>Error:</b> ' + t;
+                downloadBtn.disabled = true;
+                return;
+            }
+            const data = await res.json();
+            resultDiv.innerHTML = `
+                <h3>${escapeHtml(data.title || 'No title')}</h3>
+                ${data.thumbnail ? `<img src="${escapeHtml(data.thumbnail)}" alt="thumb" style="max-width: 100%; margin-top: 10px;" />` : ''}
+                <p><b>Duration:</b> ${escapeHtml(data.duration || '')}</p>
+                <p><b>ID:</b> ${escapeHtml(data.id || '')}</p>
+            `;
+            downloadBtn.disabled = false;
+        } catch (err) {
+            resultDiv.innerHTML = '<b>Error:</b> ' + err;
+            downloadBtn.disabled = true;
+        }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+        const url = urlInput.value.trim();
+        if (!url) { alert("Enter a URL"); return; }
+        // Default to video type and standard quality (720p)
+        const downloadUrl = `/api/video/download?url=${encodeURIComponent(url)}&type=video&quality=standard`;
+        window.location.href = downloadUrl;
+    });
+
+    // Small helper to escape HTML
+    function escapeHtml(s) {
+        if (!s) return '';
+        return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+</script>
+</body>
+</html>
